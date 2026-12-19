@@ -1,0 +1,31 @@
+{
+    "name": "vnrlabs/identity-ui",
+    "description": "Browser session sign-in and sign-out for Beehive.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "~8.5.0",
+        "laravel/framework": "^13.0",
+        "vnrlabs/identity": "^1.0",
+        "vnrlabs/platform-foundation": "^1.0",
+        "vnrlabs/ui-shell": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "VnrLabs\\Beehive\\IdentityUi\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "sh tests/install-host.sh"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "VnrLabs\\Beehive\\IdentityUi\\IdentityUiServiceProvider"
+            ]
+        }
+    }
+}
