@@ -1,0 +1,36 @@
+name: identity-ui checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    uses: vnrlabs/beehive-workflows/.github/workflows/package-ci.yml@ff20dc12471b0a3b54e1b4ef6d80b04f05d4ee2e
+    with:
+      working-directory: tests/ci
+      runtime-matrix: '{"include":[{"php":"8.5"}]}'
+      extensions: pdo_sqlite
+
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0
+        with:
+          repository: vnrlabs/beehive-ui-shell
+          ref: c1fbddcfbf21321278cc67df72bd2eab403fb1b1
+          path: tests/Fixtures/staged-ui-shell
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - run: npm exec -- vite build --config tests/vite.config.mjs --outDir "$RUNNER_TEMP/package-assets"

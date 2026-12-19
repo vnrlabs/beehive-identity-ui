@@ -2,7 +2,7 @@
 
 Install `vnrlabs/identity-ui` in a Laravel 13 web host on PHP 8.5. Composer installs Identity, UI Shell and Foundation. Laravel discovers the provider and loads views and translations under `identity-ui::`. The host supplies its own native session guard, account provider, eligibility rules and web middleware.
 
-Run `composer validate --strict --no-check-lock`, `composer test` and `IDENTITY_UI_TEST_CORE_ONLY=1 composer test` from the package directory. The two clean hosts verify the browser package and Identity core independently.
+Run `composer validate --strict --no-check-lock`, `composer --working-dir=tests/ci test` and `IDENTITY_UI_TEST_CORE_ONLY=1 composer --working-dir=tests/ci test` from the package directory. The two clean hosts verify the browser package and Identity core independently.
 
 The package registers `GET /login`, `POST /login`, and `POST /logout`. Set `identity-ui.guard` to the host's native session guard. Use the same guard on protected pages and run Identity's `PublishPrincipal` after native auth and before authorization or the protected handler. Use Foundation's `ScopePrincipal` outside authentication to clear earlier scope even when a request is denied.
 
@@ -15,3 +15,7 @@ After login, the adapter uses a safe Laravel intended destination before falling
 Add `<x-identity-ui::auth-navigation />` to your UI Shell header or other Blade navigation region. It displays a Login link for guests and a CSRF-protected POST form for authenticated users of the configured guard. Use `redirect_after_logout` for a different local destination. The login page displays a localized sign-out confirmation after successful termination.
 
 For a standard Composer vendor directory, add `@source '../../vendor/vnrlabs/identity-ui/resources/views';` to a host Tailwind input under `resources/css`. Include the UI Shell stylesheet or source in the same build and configure `ui-shell.vite_entries` for the host's asset entry. The clean-host suite exercises real Laravel web middleware, encrypted cookies, CSRF, an in-memory host account fixture, and the neutral Identity and UI hooks. Build the example stylesheet from the repository root with `npm exec -- vite build --config packages/identity-ui/tests/vite.config.mjs --outDir /tmp/beehive-identity-ui-assets`.
+
+## Standalone CI
+
+Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
