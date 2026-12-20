@@ -2,7 +2,7 @@
 
 Install `vnrlabs/identity-ui` in a Laravel 13 web host on PHP 8.5. Composer installs Identity, UI Shell and Foundation. Laravel discovers the provider and loads views and translations under `identity-ui::`. The host supplies its own native session guard, account provider, eligibility rules and web middleware.
 
-Run `composer validate --strict --no-check-lock`, `composer --working-dir=tests/ci test` and `IDENTITY_UI_TEST_CORE_ONLY=1 composer --working-dir=tests/ci test` from the package directory. The two clean hosts verify the browser package and Identity core independently.
+Run `composer validate --strict --no-check-lock`, `composer test:release` and `IDENTITY_UI_TEST_CORE_ONLY=1 composer test:release` from the package directory. The two clean hosts verify the browser package and Identity core independently.
 
 The package registers `GET /login`, `POST /login`, and `POST /logout`. Set `identity-ui.guard` to the host's native session guard. Use the same guard on protected pages and run Identity's `PublishPrincipal` after native auth and before authorization or the protected handler. Use Foundation's `ScopePrincipal` outside authentication to clear earlier scope even when a request is denied.
 
@@ -18,4 +18,4 @@ For a standard Composer vendor directory, add `@source '../../vendor/vnrlabs/ide
 
 ## Standalone CI
 
-Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
+Run `composer test:release` with PHP 8.5 and Composer. The fixtures resolve published dependencies from default Packagist and cover both the Identity UI checkout and a separate Identity-only host. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.

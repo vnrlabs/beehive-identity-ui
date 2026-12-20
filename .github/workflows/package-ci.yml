@@ -10,9 +10,9 @@ permissions:
 
 jobs:
   package:
-    uses: vnrlabs/beehive-workflows/.github/workflows/package-ci.yml@ff20dc12471b0a3b54e1b4ef6d80b04f05d4ee2e
+    uses: vnrlabs/beehive-workflows/.github/workflows/package-ci.yml@0d028c67c84a89bcd4c3b4b9a9b16bc5672c1852
     with:
-      working-directory: tests/ci
+      test-script: test:release
       runtime-matrix: '{"include":[{"php":"8.5"}]}'
       extensions: pdo_sqlite
 
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@9f698171ed81b15d1823a05fc7211befd50c8ae0
         with:
           repository: vnrlabs/beehive-ui-shell
-          ref: c1fbddcfbf21321278cc67df72bd2eab403fb1b1
+          ref: v1.0.0
           path: tests/Fixtures/staged-ui-shell
           persist-credentials: false
       - run: npm ci --ignore-scripts
